@@ -1,0 +1,9 @@
+node_modules/
+.expo/
+dist/
+.env*
+!.env.example
+expo-env.d.ts
+supabase/.branches/
+supabase/.temp/
+*.log

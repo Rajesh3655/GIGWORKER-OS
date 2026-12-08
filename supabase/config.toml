@@ -1,0 +1,55 @@
+project_id = "gigworker-os"
+
+[api]
+enabled = true
+port = 54321
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 17
+
+[db.seed]
+enabled = false
+
+[studio]
+enabled = false
+
+[inbucket]
+enabled = false
+
+[analytics]
+enabled = false
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+enable_signup = true
+
+[auth.sms]
+enable_signup = true
+enable_confirmations = true
+max_frequency = "5s"
+
+# Local fixture only. Never configure a fixed OTP in a hosted project.
+[auth.sms.test_otp]
+919000000001 = "135790"
+919000000002 = "246802"
+
+[storage]
+enabled = true
+file_size_limit = "5MiB"
+
+# Required by CLI 2.75 to enable local phone auth. Fixed test OTPs bypass SMS.
+[auth.sms.twilio]
+enabled = true
+account_sid = "local-test-only"
+message_service_sid = "local-test-only"
+auth_token = "local-test-only"
+
+[functions.delete-account]
+verify_jwt = false
+
+[functions.assistant-intent]
+verify_jwt = false
